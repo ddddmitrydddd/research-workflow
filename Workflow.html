@@ -1,0 +1,924 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Managing research across AI chats</title><style>
+*{box-sizing:border-box}body{margin:0;color:#202a34;background:#f6f8fa;font:16px/1.6 system-ui,sans-serif}nav{background:#193449;padding:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 23px}nav a{color:white;font-weight:600;font-size:14px}a{color:#066b69;text-underline-offset:3px}article{max-width:960px;margin:24px auto;background:white;border:1px solid #d1d9e0;border-radius:8px;padding:clamp(15px,5vw,55px);overflow-wrap:anywhere}h1,h2{letter-spacing:-.024em;line-height:1.23;border-bottom:1px solid #d8e1e6;padding-bottom:.4em}h1{margin-top:0;font-size:clamp(25px,4vw,35px)}h2{margin-top:1.6em;font-size:24px}h1+p strong{color:#276563}img{width:100%}table{border-collapse:collapse;font-size:14px;line-height:1.5}td,th{border:1px solid #d1d9e0;text-align:left;padding:10px;vertical-align:top}th,tr:nth-child(even){background:#f6f8fa}blockquote{margin:1em 0;border-left:4px solid #49867e;padding:1px 18px;background:#f3f8f7}hr{border:none;border-top:1px solid #d1d9e0;margin:32px 0}code{background:#eef3f6;padding:2px}section{overflow:auto}footer{text-align:center;padding:20px}@media(max-width:600px){article{margin:0}table{min-width:500px}img{min-width:610px}nav{gap:8px 14px}}@media print{nav,footer{display:none}article{break-before:page;border:none}section{overflow:visible}}
+
+nav a[href="#note"]{border:1px solid #a6cfc2;border-radius:6px;padding:3px 10px}
+#note h1{font-size:28px} #note{max-width:805px;font:19px/1.7 Georgia,serif}
+#note h2{font-size:26px;color:#11594f}
+@media screen{
+#note:not(:target){display:none}
+body:has(#note:target) article:not(#note){display:none}
+body:has(#note:target) nav a[href="#note"]{background:#d8f7e9;color:#123734}
+}
+
+body{background:#eef2f0;color:#173644;line-height:1.65}
+article{border-radius:14px;max-width:1000px;box-shadow:0 3px 14px #233c4307}
+nav{position:sticky;top:0;z-index:3;gap:10px 24px;align-items:center;padding:14px;background:#122f3c}
+nav a{text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline;color:#aff5da}
+html{scroll-padding-top:115px}
+h1{font:normal clamp(33px,5vw,53px)/1.08 Georgia,serif;letter-spacing:-.033em;border:none;margin-bottom:16px}
+h2{font:normal 30px/1.18 Georgia,serif;margin-top:40px}
+h1+p strong,.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.095em;text-transform:uppercase;color:#146b5c}
+details{border-bottom:1px solid #d1deda;padding:11px 2px}summary{cursor:pointer;font-size:17px;color:#125d54;font-weight:650;padding:6px}summary:hover{background:#eef7f2}
+details[open] summary{color:#192f42}
+fieldset{min-width:0;margin:20px 0;padding:18px;background:#edf5f1;border:none;border-radius:12px}
+legend{background:#edf5f1;border-radius:6px;padding:4px 10px;color:#15554e;font-weight:650;font-size:13px}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+label{cursor:pointer;display:inline-block;border:1px solid #9ebdb7;border-radius:20px;font-size:14px;margin:3px 2px;padding:6px 13px;background:#fff}
+input:checked+label{background:#155c56;color:white;border-color:#155c56}
+input:focus-visible+label{outline:3px solid #ce863a}
+.panel{display:none;padding:13px 4px 3px}
+.panel p{margin:6px 0}
+.bar{display:flex;border-radius:5px;overflow:hidden;color:white;font-weight:650;line-height:38px;background:#e1ebe8;margin:6px 0 10px}
+.bar span{background:#186e65;text-align:center}.bar span+span{background:#365676}
+.mini{background:#dce7e3;height:12px;border-radius:4px;overflow:hidden;margin:4px 0 12px}
+.mini i{display:block;height:100%;background:#196f65}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.stats div{border-top:3px solid #2a8879;padding:13px;background:#f1f6f5;font-size:14px}
+.stats b{display:block;font:normal 27px/1.2 Georgia;color:#14374b;margin:4px 0}
+.stats small{color:#29645a;font-weight:bold}
+button{cursor:pointer;background:#fff;color:#0f5e53;border:1px solid #a2beba;border-radius:6px;padding:6px 11px;margin-bottom:10px}
+blockquote{padding-top:3px}
+@media(max-width:620px){.stats{grid-template-columns:1fr}nav{gap:6px 13px;padding:9px}nav a{font-size:12px}article{padding:19px;margin:8px 0}fieldset{padding:10px}label{font-size:13px;padding:5px 10px}.bar{font-size:13px}}
+@media print{.panel{display:block}button{display:none}}
+#role0:checked ~ .role0{display:block}#role1:checked ~ .role1{display:block}#role2:checked ~ .role2{display:block}#role3:checked ~ .role3{display:block}#handoff0:checked ~ .handoff0{display:block}#handoff1:checked ~ .handoff1{display:block}#handoff2:checked ~ .handoff2{display:block}#level0:checked ~ .level0{display:block}#level1:checked ~ .level1{display:block}#level2:checked ~ .level2{display:block}#definition0:checked ~ .definition0{display:block}#definition1:checked ~ .definition1{display:block}#definition2:checked ~ .definition2{display:block}</style><body><nav><a href="#how-the-work-moved">Workflow</a><a href="#prompting-as-a-way-to-work">Prompting</a><a href="#what-the-seven-projects-used">Usage</a><a href="#trials">Studies</a><a href="#guide">Replication</a><a href="#checkpoint">Checkpoint</a><a href="#audit">Audit</a><a href="#brief">Master brief</a><a href="#note">Note</a></nav><article id="readme"><h1 id="managing-research-across-ai-chats">Managing research across AI
+chats</h1>
+<p><strong>Workflow retrospective · Seven exploratory studies · December
+2026</strong></p>
+<p>Seven exploratory studies of AI and work gave me a way to examine a
+practical problem. When one chat runs an analysis, another reviews it
+and a third summarizes the result, how does the person managing the work
+know they are all looking at the same evidence?</p>
+<p>I worked directly with one <strong>master chat</strong>. It kept
+track of all seven studies and brought decisions back to me. Each
+<strong>project chat</strong> handled its own analysis. <strong>Manager
+chats</strong> audited the work, reviewed corrections and reported
+outstanding issues to the master chat.</p>
+<p>The practical difference between setups was who handled the files. In
+the separate Instant chats, I carried the evidence between chats myself.
+With higher reasoning and project access, the chats could retrieve
+documents directly. I still had to decide what the evidence
+justified.</p>
+<p> <a
+href="#note">Note</a> · <a href="#trials">Seven research
+approaches</a> · <a href="#guide">Replication guide</a> · <a
+href="#checkpoint">Checkpoint template</a> · <a
+href="#audit">Audit template</a> · <a
+href="#brief">Master brief</a></p>
+<h2 id="how-the-work-moved">How the work moved</h2>
+<section><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iMzgyIiB2aWV3Qm94PSIwIDAgOTIwIDM4MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KPHRpdGxlIGlkPSJ0aXRsZSI+UmVzZWFyY2ggd29ya2Zsb3cgd2l0aCByZXZpZXcgYW5kIHJldmlzaW9uIGxvb3BzPC90aXRsZT4KPGRlZnM+PG1hcmtlciBpZD0iYSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iNiIgcmVmWT0iMy41IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMNyAzLjUgMCA3WiIgZmlsbD0iIzM2NzY2ZCIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkyMCIgaGVpZ2h0PSIzODIiIHJ4PSIxNSIgZmlsbD0iI2Y0ZjdmNyIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzNjc2NmQiIHN0cm9rZS13aWR0aD0iMi4yIiBtYXJrZXItZW5kPSJ1cmwoI2EpIj4KPHBhdGggZD0iTTI1NyA4NUgzNDQiLz48cGF0aCBkPSJNNTc1IDg1SDY2MiIvPjxwYXRoIGQ9Ik03NzcgMTI2VjI0OCIvPjxwYXRoIGQ9Ik02NjIgMjkwSDU3NSIvPjxwYXRoIGQ9Ik0zNDQgMjkwSDI1NyIvPgo8cGF0aCBkPSJNNzIwIDI0OVYxNzFINTIxVjEyNyIvPjxwYXRoIGQ9Ik00NTYgMjQ5VjIwNkgxNDNWMTI3IiBzdHJva2UtZGFzaGFycmF5PSI2IDQiLz4KPC9nPgo8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPgo8ZyBmb250LXNpemU9IjE2IiBmaWxsPSIjMjQ1YjU0Ij48dGV4dCB4PSI2MjEiIHk9IjE2MSI+UmV2aXNlIGFuZCByZXJ1bjwvdGV4dD48dGV4dCB4PSIzMDIiIHk9IjE5NiI+RXNjYWxhdGUgYSBkZWNpc2lvbjwvdGV4dD48dGV4dCB4PSI4MjQiIHk9IjE5MyI+QXVkaXQ8L3RleHQ+PC9nPgo8ZyBmaWxsPSIjMTczNjRiIj48cmVjdCB4PSIyOCIgeT0iNDQiIHdpZHRoPSIyMjkiIGhlaWdodD0iODIiIHJ4PSI5Ii8+PHJlY3QgeD0iMzQ0IiB5PSIyNDkiIHdpZHRoPSIyMzEiIGhlaWdodD0iODIiIHJ4PSI5Ii8+PC9nPgo8ZyBmaWxsPSIjZmZmIiBzdHJva2U9IiM5NmI3YjEiIHN0cm9rZS13aWR0aD0iMS41Ij48cmVjdCB4PSIzNDQiIHk9IjQ0IiB3aWR0aD0iMjMxIiBoZWlnaHQ9IjgyIiByeD0iOSIvPjxyZWN0IHg9IjY2MiIgeT0iNDQiIHdpZHRoPSIyMzAiIGhlaWdodD0iODIiIHJ4PSI5Ii8+PHJlY3QgeD0iNjYyIiB5PSIyNDkiIHdpZHRoPSIyMzAiIGhlaWdodD0iODIiIHJ4PSI5Ii8+PHJlY3QgeD0iMjgiIHk9IjI0OSIgd2lkdGg9IjIyOSIgaGVpZ2h0PSI4MiIgcng9IjkiLz48L2c+CjxnIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTczNjRiIj48dGV4dCB4PSIxNDMiIHk9Ijc4IiBmaWxsPSIjZmZmIj5IdW1hbiArIG1hc3RlcjwvdGV4dD48dGV4dCB4PSI0NjAiIHk9Ijc4Ij5Qcm9qZWN0IGNoYXQ8L3RleHQ+PHRleHQgeD0iNzc3IiB5PSI3OCI+Q2hlY2twb2ludDwvdGV4dD48dGV4dCB4PSI3NzciIHk9IjI4MyI+TWFuYWdlciBjaGF0PC90ZXh0Pjx0ZXh0IHg9IjQ2MCIgeT0iMjgzIiBmaWxsPSIjZmZmIj5NYXN0ZXIgYnJpZWY8L3RleHQ+PHRleHQgeD0iMTQzIiB5PSIyODMiPkh1bWFuIHJldmlldzwvdGV4dD48L2c+CjxnIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMzNzU1NjMiPjx0ZXh0IHg9IjE0MyIgeT0iMTA0IiBmaWxsPSIjZmZmIj5TZXQgc2NvcGUgYW5kIHN0YW5kYXJkczwvdGV4dD48dGV4dCB4PSI0NjAiIHk9IjEwNCI+QW5hbHl6ZSBhbmQgZG9jdW1lbnQ8L3RleHQ+PHRleHQgeD0iNzc3IiB5PSIxMDQiPkRhdGEgbm90ZXMsIGNvZGUsIHJlc3VsdHM8L3RleHQ+PHRleHQgeD0iNzc3IiB5PSIzMDkiPkF1ZGl0IGFuZCByZXZpZXc8L3RleHQ+PHRleHQgeD0iNDYwIiB5PSIzMDkiIGZpbGw9IiNmZmYiPkV2aWRlbmNlIGFuZCBxdWVzdGlvbnM8L3RleHQ+PHRleHQgeD0iMTQzIiB5PSIzMDkiPkFwcHJvdmUgZmluYWwgd29yZGluZzwvdGV4dD48L2c+Cjx0ZXh0IHg9IjQ2MCIgeT0iMzYzIiBmaWxsPSIjMjQ1YjU0IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCI+UHJpdmF0ZSB1cGxvYWQg4oaSIG1hc3RlciBjaGVja3MgdGhlIGRvd25sb2FkIOKGkiBodW1hbiByZXZpZXdzIGV4Y2VwdGlvbnM8L3RleHQ+CjwvZz48L3N2Zz4K"
+alt="The researcher sets priorities with the master. A project chat sends evidence to a manager chat for audit. Findings return for revision or go to the master for a decision. Human review precedes private upload and verification." /></p></section>
+<fieldset><legend>Follow a checkpoint · select a role</legend><input type="radio" name="role" id="role0" checked><label for="role0">Master chat</label><input type="radio" name="role" id="role1" ><label for="role1">Project chat</label><input type="radio" name="role" id="role2" ><label for="role2">Manager chats</label><input type="radio" name="role" id="role3" ><label for="role3">Human researcher</label><div class="panel role0"><p><b>Coordinates all seven studies and speaks directly to me.</b></p><p>Apply common research standards, compare progress and decide when to
+recommend a final audit.</p><p><b>Handoff</b> — Project briefs, priorities and a short decision report.</p></div><div class="panel role1"><p><b>Runs one investigation across many steps.</b></p><p>Examine suggested databases and papers, prepare data, write code,
+run statistical analyses and draft the report.</p><p><b>Handoff</b> — Versioned evidence packages and responses to audit findings.</p></div><div class="panel role2"><p><b>Audits one project and checks its corrections.</b></p><p>Examine the package on its own terms, rerun what they can and
+identify unsupported claims.</p><p><b>Handoff</b> — Findings, evidence, proposed checks and a record of what they
+actually ran.</p></div><div class="panel role3"><p><b>Decides what to accept, change or leave unresolved.</b></p><p>Set direction, manage access and versions, challenge assumptions and
+review the final wording.</p><p><b>Handoff</b> — Questions, decisions and approved scope.</p></div></fieldset>
+<h2 id="prompting-as-a-way-to-work">Prompting as a way to work</h2>
+<p>One of the more useful things I learned was that <strong>the message
+I wrote while thinking and the instruction another chat needed were two
+different documents.</strong> The master chat usually handled the
+translation between them.</p>
+<p>I wrote to it in a free-association style, often while looking at a
+draft. I might start with an impression of the format, move to the tone
+of a sentence, notice a problem with a graphic and then realize the
+whole presentation was pointing in the wrong direction. In the same
+message I could name a section to delete, a claim to review, a passage
+to revise or an exact change I wanted made. I could also leave an
+impression unresolved.</p>
+<p>The master chat sorted those remarks into decisions, questions and
+work for the other chats. It brought back relevant context that I had
+left implicit, such as which version we were reviewing, what the manager
+had flagged and which instructions still applied across all seven
+projects. It then wrote a prompt I could send to the chat responsible
+for the work.</p>
+<h3 id="one-handoff-three-stages">One handoff, three stages</h3>
+<p>The first message below is an excerpt from my request for a common
+submission prompt. The next two stages reconstruct how the master used
+earlier decisions to make the request actionable.</p>
+<fieldset><legend>Follow the submission request</legend><input type="radio" name="handoff" id="handoff0" checked><label for="handoff0">1 · Rough note</label><input type="radio" name="handoff" id="handoff1" ><label for="handoff1">2 · Restored context</label><input type="radio" name="handoff" id="handoff2" ><label for="handoff2">3 · Project prompt</label><div class="panel handoff0"><p><strong>My note</strong></p><p>“give e a prompt to remind them of how to oragnize the submission
+thing. how will i submit them. files attached, anything important for me
+to review and heck. i will submit the ai mysekf”</p></div><div class="panel handoff1"><p><strong>Context the master restored</strong></p><p>“Them” meant all seven project chats. “The ai” meant my separate
+AI-use disclosure. Each project needed a private GitHub repository and a
+separate archive. I wanted finished documents without signatures or
+blank fields.</p></div><div class="panel handoff2"><p><strong>Prompt for each project chat</strong></p><p>Attach the final paper as a PDF, its editable Markdown source, the
+GitHub compendium ZIP and the private archive ZIP. Explain what to
+extract, what to upload privately and what to keep off GitHub. Identify
+the files and sections I should review, and list unresolved checks. I
+will add the shared AI-use disclosure. Omit older declarations.</p></div></fieldset>
+<p>The key decision was how to interpret the last few words of my note.
+Correcting the spelling alone would still have left the receiving chat
+guessing what to include. The earlier conversation supplied the
+meaning.</p>
+<h2 id="what-changed-between-setups">What changed between setups</h2>
+<p>The model, reasoning level and workspace changed together during this
+exploration. The comparison describes how I organized the work and where
+I saw room to improve it. I did not run the same seven studies under
+each setting.</p>
+<fieldset><legend>Compare file handling</legend><input type="radio" name="level" id="level0" checked><label for="level0">Instant</label><input type="radio" name="level" id="level1" ><label for="level1">6.2 Sol Medium</label><input type="radio" name="level" id="level2" ><label for="level2">6.3 Astra</label><div class="panel level0"><p><strong>Instant in separate chats</strong></p><p>I downloaded a checkpoint from the analysis chat, attached it to the
+manager chat, then carried the review back to the analysis and master
+chats.</p><p>I chose which versions traveled together. Missing a file could leave
+the reviewer with only part of the evidence.</p></div><div class="panel level1"><p><strong>Higher reasoning in a Project (e.g. GPT-6.2 Sol Medium)</strong></p><p>Chats could draw on project instructions, documents and relevant
+earlier conversations. I could point several chats to the same saved
+checkpoint instead of attaching it repeatedly.</p><p>I still had to identify the current version, check what each chat
+actually opened and resolve disagreements.</p></div><div class="panel level2"><p><strong>GPT-6.3 Astra in a configured Project</strong></p><p>My preferred setup for the master role, particularly when comparing
+several reports and their revisions. The same project materials could
+remain available across chats.</p><p>This was a preference. I did not measure whether Astra found more
+errors or required fewer corrections than Sol.</p></div></fieldset>
+<p><strong>Context has a cost.</strong> Seeing earlier decisions helped
+the master keep several studies straight. That same history could steer
+an audit toward the original interpretation. Starting a new chat inside
+a project did not guarantee a fresh reading.</p>
+<p><a
+href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Project
+context</a> depends on where the chats and documents live, memory
+settings and permissions. <a
+href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">Reasoning
+levels</a> also affect which tools are available. Medium was a setup
+used here, not a universal minimum for project access. A chat can have
+access to a document without ever opening it.</p>
+<h2 id="one-cycle-from-question-to-decision">One cycle, from question to
+decision</h2>
+<p><strong>1. Set a common standard.</strong> The master chat helped
+turn broad interests into questions we could answer with existing data.
+For each project we checked the original study, what a row represented,
+how the variables were measured and which comparisons the design
+supported. The standard stayed consistent even when the statistical
+methods differed.</p>
+<p><strong>2. Work in steps.</strong> Each project chat explored the
+data, checked sample counts and exclusions, ran models and examined
+alternative specifications. Unexpected results went into a discovery log
+with the numbers, possible explanations and the next check. Literature
+helped interpret the measurements and identify prior findings.</p>
+<p><strong>3. Freeze a checkpoint.</strong> I gave a fresh chat a
+specific version of the analysis, sometimes using another model. The
+useful handoff included the data source and version, code, key outputs,
+current claims and open questions. A reviewer could trace a number back
+to a table or script without reading the entire chat.</p>
+<p><strong>4. Return the audit.</strong> The project’s manager reviewed
+the checkpoint. Its audit went to the project chat for corrections and
+to the master to track unresolved issues. An audit could flag a coding
+error, propose a sensitivity check or narrow the interpretation. Its
+report distinguished what the reviewer inspected, what it reran and what
+remained inaccessible. The project chat addressed the findings and
+returned revised evidence for review.</p>
+<p><strong>5. Put the decision in front of the human.</strong> The
+master reported the evidence first, then its meaning, then any question
+that needed judgment. I could request another check, narrow a claim or
+accept a documented limitation. We repeated the cycle when the answer
+could materially change the result.</p>
+<h3 id="what-reached-me">What reached me</h3>
+<section><table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Master chat report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Evidence</td>
+<td>Records analyzed, exclusions, estimates, uncertainty, competing
+results and the checks actually completed.</td>
+</tr>
+<tr class="even">
+<td>Plain language</td>
+<td>What the results meant, what changed since the last review and what
+the evidence could not establish.</td>
+</tr>
+<tr class="odd">
+<td>Human decision</td>
+<td>Any disagreement among chats, unresolved uncertainty or choice about
+scope, interpretation or wording that needed my judgment.</td>
+</tr>
+</tbody>
+</table></section>
+<p>This order mattered when an audit challenged a result. I could see
+the underlying comparison before reading a recommendation. Routine
+progress did not need a manufactured question.</p>
+<h2 id="how-we-closed-a-project">How we closed a project</h2>
+<p>The master recommended closure when outstanding work was unlikely to
+change the central interpretation and the remaining limits could be
+stated clearly. The project chat assembled a final package for a final
+audit by a fresh manager chat. Consequential issues went back for
+correction before export.</p>
+<p>Each project produced a PDF, editable Markdown, a GitHub compendium
+and a separate private archive. The master reviewed the deliverables
+across projects. I reviewed interpretation, wording, attribution and the
+description of AI use. With my authorization, chats used browser control
+to upload the repository files privately. The master then checked the
+live repositories and reported discrepancies.</p>
+<p>We drafted and refined one disclosure describing my role, ChatGPT’s
+analysis and writing, and cross-checks with other models. The same PDF
+went into all seven repositories. File matching verified what was
+uploaded. It could not establish whether the models or interpretations
+were correct.</p>
+<h2 id="assessment-after-seven-trials">Assessment after seven
+trials</h2>
+<p><strong>What worked.</strong> The <a href="#trials">study
+records</a> show how competing analyses and unresolved checks survived
+into the final documentation. Across the seven repositories, <a
+href="#trials">309 project files</a> matched their source packages.
+That comparison establishes file integrity only.</p>
+<p><strong>What fell short.</strong> The checks were uneven. Project 6
+estimated two coefficients but left their difference untested. In
+Project 1, some values were fixed in the paper-building code. A
+successful PDF build could therefore leave an outdated number on the
+page. The final packages describe these limits, but documenting a gap
+does not close it.</p>
+<p><strong>The cost was human attention.</strong> I had to keep the
+current version straight, redirect chats, compare conflicting advice and
+decide when to stop. The same person selected the material for review
+and helped judge the response. An omitted result or a misleading
+variable name could pass through every chat. Models can also repeat the
+same mistake even when they start in separate conversations.</p>
+<p><strong>What remains unknown.</strong> These were exploratory case
+studies. Several reused the same datasets. We had no single-chat
+comparison, external assessment of accuracy, consistent time log or
+count of missed errors. Repeated analysis also creates opportunities to
+favor an appealing result after seeing the data. The workflow cannot
+turn an exploratory finding into a confirmatory one.</p>
+<p>My conclusion is modest. I would reuse the checkpoint and decision
+brief for a project with several rounds of analysis. For a small
+question that one person can verify directly, the handoffs may add more
+work than they save.</p>
+<h2 id="where-specialist-tools-might-help">Where specialist tools might
+help</h2>
+<p>The chats were generalists. In my experience, their work was uneven.
+They sometimes needed repeated direction to stay on task, and even a
+complete package could arrive in the wrong format. The part I would
+reuse is the organization. A well-defined handoff gives a stronger tool
+a specific job and gives the next reviewer something concrete to
+check.</p>
+<section><table>
+<thead>
+<tr class="header">
+<th>Handoff</th>
+<th>Possible specialist or plugin</th>
+<th>Evidence it should return</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source to project chat</td>
+<td>A literature and dataset connector with version tracking</td>
+<td>Original variable wording, release ID, citation and any mismatch
+between the proposed and actual files</td>
+</tr>
+<tr class="even">
+<td>Project to auditor</td>
+<td>A statistical review agent with a clean execution environment</td>
+<td>Rerun logs, sample counts, model contrasts and a comparison with the
+reported values</td>
+</tr>
+<tr class="odd">
+<td>Manager to master</td>
+<td>A review agent that tracks claims across versions</td>
+<td>A list of changed conclusions, unresolved disagreements and links to
+the underlying tables</td>
+</tr>
+<tr class="even">
+<td>Manuscript to repository</td>
+<td>A GitHub integration with file and link checks</td>
+<td>A preview of missing paths, unexpected archives, broken links and
+visibility before publication</td>
+</tr>
+</tbody>
+</table></section>
+<p>A statistical tool could rerun a sensitivity check each time the data
+changed. Choosing a defensible definition would still require a
+substantive argument.</p>
+<p>These are proposed extensions. We did not benchmark specialist agents
+or measure how much time they would save. I would keep the human
+decision points and grant each tool only the access needed for its
+task.</p>
+<h2 id="what-the-seven-projects-used">What the seven projects used</h2>
+<p>I tracked usage informally from the account indicator. A five-hour
+window describes the period covered by the allowance. It does not mean
+the work ran for five hours.</p>
+<div class="eyebrow">Study count by setup · 7 projects</div><div class="bar"><span style="width:57.14%">4 Instant</span><span style="width:42.86%">3 higher reasoning</span></div><div class="stats"><div><small>Instant text</small><b>No draw</b>I handled the file transfers. The 6.2 Sol Instant text exchanges
+drew no additional shared allowance under the plan rules.</div><div><small>Higher reasoning</small><b>≈ 1 window</b>About 30 minutes of AI processing per project on 6.2 Medium, roughly
+90 project-minutes combined, used about one full five-hour
+allowance.</div><div><small>Revisions + GitHub</small><b>&lt; 1 window</b>On 6.3 Astra Medium, these took less than a full five-hour
+allowance. I did not record the exact fraction.</div></div>
+<p>Those are observations from one account. I did not separately log
+every manager audit, master-chat exchange or retry, so I cannot give an
+exact total for the whole project. The three studies differed in scope
+from the four Instant studies. Their usage does not establish a cost per
+study.</p>
+<p>Most instructions were typed. In my brief experiments with voice,
+speaking used more of my allowance and my spoken instructions tended to
+be less thought out.</p>
+<p><strong>What “unlimited” covered.</strong> Under the <a
+href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">Plus
+shared-usage rules</a>, Instant text chats are unlimited subject to
+abuse safeguards, including web search, questions about uploads and
+Python. <a
+href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt">File
+limits</a> still apply. The subscription itself can cost money. Higher
+reasoning draws on the allowance and can give chats <a
+href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">Work
+tools</a> to handle accessible files. The actual transfer depends on the
+workspace, tools and permissions.</p>
+<h2 id="what-this-could-mean-for-students">What this could mean for
+students</h2>
+<p>A student with an existing subscription or institutional access could
+explore a public dataset, revise an analysis and have another chat
+challenge it without paying for a separate API or using a metered
+reasoning session for every revision. For example, OpenAI’s <a
+href="https://help.openai.com/en/articles/20001493-chatgpt-back-to-school-offer-for-students">2026
+student offer</a> offered eligible students four monthly billing periods
+of Plus at no charge. That was a time-limited example. Other student
+plans and campus agreements can differ.</p>
+<p>The tradeoff is time and skill. Someone working entirely in Instant
+can repeat the review cycle while manually keeping track of files and
+versions. Someone with higher-reasoning access can delegate more of that
+handling. Both still need enough statistical knowledge to spot an
+inappropriate comparison. A useful test of understanding is whether the
+student can explain why a result changed when a definition changed.</p>
+<h2 id="ai-disclosure-and-human-review">AI disclosure and human
+review</h2>
+<p>I set the research direction, reviewed findings and requested
+revisions. ChatGPT prepared data, wrote code, ran analyses, produced
+figures and drafted the manuscripts. I used other models to cross-check
+interpretations. ChatGPT also drafted this retrospective from my account
+and the project records.</p>
+<p>AI systems can hallucinate citations, misstate a survey question or
+report a check as complete when no code ran. Several chats can repeat
+the same error. A manager’s audit is an internal review, not independent
+human peer review.</p>
+<p>For a claim I plan to use, the relevant checks are concrete. Open the
+source and compare the wording. Trace the estimate to its output and
+verify the denominator. Look for a run log before describing a result as
+reproduced. Where evidence is missing, narrow the claim or mark it
+unverified. This is a review standard, not a claim that I personally
+reran every analysis.</p>
+<p>Students should check course rules before using AI, keep restricted
+data out of unauthorized tools and disclose the work the tools
+performed. Access to a student plan does not establish permission to
+submit AI-generated work.</p>
+<hr />
+<p>The <a href="#guide">guide</a> and templates are a reconstruction
+for reuse. The seven trials were an exploration, with no controlled
+model comparison or independent validation of the workflow.</p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="trials"><h1 id="how-the-seven-project-chats-approached-the-research">How the
+seven project chats approached the research</h1>
+<p><a href="#readme">Return to the exploration</a></p>
+<p>The same coordination process supported seven different analytical
+strategies. These summaries reconstruct the work from the final
+manuscripts, code and verification notes. They describe the retained
+analyses. The files do not provide a complete history of every chat
+turn.</p>
+<div class="eyebrow">Select a study to see its methods and review</div><details id="1--wildchat--discovery-and-replication"><summary>1 · WildChat — discovery
+and replication</summary>
+<p>The chat sampled 28,000 conversation records in two rounds. It
+explored repeated opening messages in one sample and checked the pattern
+in another with no shared row positions. It standardized capitalization
+and spacing, grouped long openings by their first 250 characters and
+compared recorded follow-up rates. The unit was a recorded conversation.
+A repeated opening could come from more than one person.</p>
+<p><strong>Review focus.</strong> The analysis and paper required
+separate checks because some manuscript values were fixed in the
+rendering code.</p>
+</details><details id="2--chatbot-arena--prediction-on-unseen-votes"><summary>2 · Chatbot Arena
+— prediction on unseen votes</summary>
+<p>The chat filtered the 2024 release to 46,304 eligible comparisons. It
+separated two decisions, choosing a winner and rejecting both answers.
+It compared models using answer length with models that added text
+features. It split the data by judge identifier and removed test prompts
+also found in training, leaving 11,185 votes for evaluation.</p>
+<p><strong>Review focus.</strong> The actual data release and overlap
+checks mattered more than the dataset initially proposed. Similar
+prompts could still cross the split.</p>
+</details><details id="3--cognitive-labor--matching-the-same-tasks-across-products"><summary>3 ·
+Cognitive labor — matching the same tasks across products</summary>
+<p>The chat matched 941 O*NET task IDs across three products in the
+Anthropic Economic Index. It compared automation share with autonomy
+using rank correlations within each product. It then used occupational
+information and work activities in predictive models, holding out entire
+occupation groups during evaluation.</p>
+<p><strong>Review focus.</strong> A common task list made the comparison
+easier to interpret. The two measures still represented different
+features of work.</p>
+</details><details id="4--worker-preferences--linking-datasets-and-varying-definitions"><summary>4 ·
+Worker preferences — linking datasets and varying definitions</summary>
+<p>The chat joined WORKBank ratings and Cohere tool records by O*NET
+task ID for 844 shared tasks. It compared recorded tool counts with
+worker preferences and expert capability ratings. A separate sensitivity
+check looked at 823 sufficiently rated tasks and varied the definition
+of a mismatch.</p>
+<fieldset><legend>Count of tasks · common scale 0–70</legend><input type="radio" name="definition" id="definition0" checked><label for="definition0">Fixed · inclusive</label><input type="radio" name="definition" id="definition1" ><label for="definition1">Fixed · strict</label><input type="radio" name="definition" id="definition2" ><label for="definition2">Quartiles</label><div class="panel definition0"><div>High worker interest, low expert-rated capability · <b>36 tasks</b></div><div class="mini"><i style="width:51.42857142857143%;background:#146b5c"></i></div><div>Low worker interest, high expert-rated capability · <b>66 tasks</b></div><div class="mini"><i style="width:94.28571428571429%;background:#365676"></i></div><small>The second group had 30 more tasks.</small></div><div class="panel definition1"><div>High worker interest, low expert-rated capability · <b>21 tasks</b></div><div class="mini"><i style="width:30.0%;background:#146b5c"></i></div><div>Low worker interest, high expert-rated capability · <b>43 tasks</b></div><div class="mini"><i style="width:61.42857142857143%;background:#365676"></i></div><small>The second group had 22 more tasks.</small></div><div class="panel definition2"><div>High worker interest, low expert-rated capability · <b>44 tasks</b></div><div class="mini"><i style="width:62.857142857142854%;background:#146b5c"></i></div><div>Low worker interest, high expert-rated capability · <b>33 tasks</b></div><div class="mini"><i style="width:47.142857142857146%;background:#365676"></i></div><small>The first group had 11 more tasks.</small></div></fieldset>
+<p><strong>Review focus.</strong> These are task counts. The first rule
+used ratings at least 3.5 or at most 2.5. The last used rank within the
+sample. Which mismatch was more common depended on that choice, so the
+paper left the direction open.</p>
+</details><details id="5--task-enjoyment--testing-the-shape-of-a-relationship"><summary>5 · Task
+enjoyment — testing the shape of a relationship</summary>
+<p>The chat linked 5,731 worker–task ratings to task and occupation
+records. It estimated each enjoyment category separately to allow uneven
+differences between adjacent ratings. It compared tasks rated by the
+same worker and added controls for stable differences between tasks.</p>
+<p><strong>Review focus.</strong> The reproduction log reports 20
+scripts rerun against retained inputs. The exact source revision
+remained unknown. The repository needed a minor correction to expose the
+files inside its ZIP.</p>
+</details><details id="6--occupational-expertise--comparing-two-measures"><summary>6 ·
+Occupational expertise — comparing two measures</summary>
+<p>The chat separated workers’ own expertise ratings from external
+expert assessments. It compared ratings within each worker, included
+both measures in the regression and accounted for repeated observations
+by worker and task. It examined recorded AI tool coverage separately at
+the task level.</p>
+<p><strong>Review focus.</strong> The coefficients were estimated
+together. Their difference was never directly tested, limiting the
+comparison.</p>
+</details><details id="7--team-performance--reconstructing-a-score"><summary>7 · Team
+performance — reconstructing a score</summary>
+<p>The chat reconstructed Study 1 scores and excluded four
+consent-revoked records from estimates, leaving 1,984 participants. It
+compared group means with unequal-variance intervals, then separated the
+participant’s contribution from the assigned counterpart’s contribution
+to the combined score.</p>
+<p><strong>Review focus.</strong> The combined difference was −0.579
+points and the individual difference was −0.029. Reporting only the team
+result would obscure whose scores contributed to the gap. A small
+individual estimate alone cannot establish equivalence.</p></details><h2 id="repository-check">Repository check</h2>
+<p>The final comparison used the extracted GitHub compendium for each
+project as the reference. It checked relative paths and file contents.
+One shared disclosure PDF was expected in addition to each reference
+set.</p>
+<section><table>
+<thead>
+<tr class="header">
+<th>Trial</th>
+<th style="text-align: right;">Matching compendium files</th>
+<th>Project records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">38</td>
+<td>WildChat manuscript and verification record</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">53</td>
+<td>Arena README and verification notes</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">63</td>
+<td>Cognitive labor README and manifest</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">40</td>
+<td>Final paper, mismatch sensitivity paragraph</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">68</td>
+<td>Replacement README, checksum list and corrected branch download</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td style="text-align: right;">33</td>
+<td>Expertise README and manuscript</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td style="text-align: right;">14</td>
+<td>Team performance README and manuscript</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>309</strong></td>
+<td><strong>Plus seven copies of the disclosure</strong></td>
+</tr>
+</tbody>
+</table></section>
+<p>A matching file can still contain an error present in the
+original.</p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="guide"><h1 id="replicating-the-chat-workflow">Replicating the chat
+workflow</h1>
+<p><a href="#readme">Return to the exploration</a></p>
+<p>The prompts below are edited reconstructions of the instructions used
+across the studies. The original chats evolved as problems appeared.
+These prompts preserve the division of work, the short continuation
+commands, the audit process and the final submission requirements. The
+linked forms are optional aids created afterward.</p>
+<h2 id="set-up-the-chats">Set up the chats</h2>
+<p>Keep a master chat open across the entire exploration. Start a
+separate numbered project chat for each research question. When a
+project has enough evidence to review, open a manager chat for that
+project. For example, the work for Project 7 went to a manager labeled
+M7 for a review through Step 20. A step number marked the state of that
+project. There was no common 20-step requirement.</p>
+<section><table>
+<thead>
+<tr class="header">
+<th>Destination</th>
+<th>What to send</th>
+<th>What to bring back</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Master</td>
+<td>Initial goals, suggested datasets, then manager reports and
+unresolved questions</td>
+<td>Project instructions, research priorities and a human-readable
+brief</td>
+</tr>
+<tr class="even">
+<td>Project chat</td>
+<td>One research question, suggested sources, limits and later audit
+findings</td>
+<td>Code, outputs, discovery log, checkpoint package and revisions</td>
+</tr>
+<tr class="odd">
+<td>Manager chat</td>
+<td>The checkpoint and permitted inputs or retrieval instructions</td>
+<td>Audit findings, what was checked, remaining limits and proposed
+corrections</td>
+</tr>
+<tr class="even">
+<td>Human researcher</td>
+<td>Master’s synthesis, disputed interpretations and final
+documents</td>
+<td>Decisions on direction, wording, disclosure and release</td>
+</tr>
+</tbody>
+</table></section>
+<p>In separate Instant chats I moved the packages and responses myself.
+With higher reasoning and accessible project files, a chat could open
+the named package directly. Either way I had to initiate the next step.
+Shared context did not automatically route messages or guarantee that
+the correct file had been read.</p>
+<details id="1-start-with-the-master-chat"><summary>1. Start with the master chat</summary>
+<blockquote>
+<p>Help me organize a set of independent empirical projects around AI,
+work and human behavior. Keep track of each project separately.
+Recommend existing datasets and relevant original studies. Ground the
+methods in established research practice and flag where the available
+variables cannot answer the question. Give me a focused prompt for each
+project chat. Keep the work primarily empirical. Use the literature to
+guide the analysis and interpretation.</p>
+</blockquote>
+<h3 id="turning-rough-notes-into-a-handoff">Turning rough notes into a
+handoff</h3>
+<p>I usually wrote my reactions directly in the master chat. The prompt
+below is a reusable reconstruction of that practice. It can be given
+once, then followed by unedited notes while reviewing the work.</p>
+<blockquote>
+<p>Turn my notes into a prompt I can send to the relevant chat. Keep my
+intended direction, including comments on wording, style, layout,
+graphics and presentation. Separate my explicit changes from impressions
+and questions. Bring forward the project context the recipient needs,
+including the current files, prior decisions and unresolved audit
+findings. Give the project chat concrete work and tell it what evidence
+to return. Route verification to the manager. Bring consequential
+ambiguities back to me before turning them into decisions. If the same
+request applies to all projects, give me one common prompt.</p>
+</blockquote>
+<p>Before forwarding it, compare the verbs. If I wrote “review,” the
+prompt should not say “remove.” If I wrote “explain,” it should not
+silently request a new analysis. In separate Instant chats, attach the
+actual files along with the prompt. In a configured project, identify
+the version to open.</p>
+</details><details id="2-start-each-project-chat"><summary>2. Start each project chat</summary>
+<blockquote>
+<p>Examine the proposed dataset, its documentation and the original
+research. Establish what the records represent and whether the measures
+support the question. Begin with the actual data. Check sample sizes,
+missing values, duplicates and exclusions. Explore patterns, make useful
+visualizations, run appropriate statistical tests and check unexpected
+results. Keep a discovery log with the numbers, possible explanations
+and what you tested next. Preserve the code and outputs for
+reproduction. Let the report develop from the evidence. Tell me when you
+need a file you cannot access.</p>
+</blockquote>
+<p>For the Instant trials I added a model constraint.</p>
+<blockquote>
+<p>Stay on Instant throughout this project unless I explicitly approve a
+switch. Use available resources and flag anything you cannot run. When I
+say “ok,” “next” or “continue,” proceed with substantive analysis and
+report what changed.</p>
+</blockquote>
+<p>The short replies worked because the project chat already held the
+ongoing question and earlier decisions. They were permission to continue
+the analysis. They did not certify the last result.</p>
+</details><details id="3-ask-the-project-chat-for-a-checkpoint"><summary>3. Ask the project chat
+for a checkpoint</summary>
+<blockquote>
+<p>Package the work through the current step for review in a separate
+chat. Include the data source and version where known, sample
+construction, analysis code, relevant outputs, findings, discovery log
+and unresolved questions. Include the run instructions and identify what
+was actually executed. Keep the paths intact. Tell me which permitted
+inputs the reviewer will need separately.</p>
+</blockquote>
+<p>Move the <a href="#checkpoint">checkpoint</a> and its
+supporting files to the manager. Keep restricted files, credentials and
+withdrawn records out of transfers. If an input cannot be shared,
+identify the resulting limit on verification.</p>
+</details><details id="4-ask-the-manager-to-audit"><summary>4. Ask the manager to audit</summary>
+<blockquote>
+<p>Audit the work through the attached checkpoint. Treat the package as
+evidence to investigate. Check the original study, variable definitions,
+sample construction, statistics and whether the written claims follow
+from the outputs. Reproduce what you can. Separate files inspected,
+results rerun and claims you could not verify. Identify consequential
+problems, promising directions and unnecessary work. Report tool use and
+any observable usage limits. Leave unknown usage figures unknown. Return
+a concise audit I can send to the project chat, with the relevant
+filenames and numbers.</p>
+</blockquote>
+<p>Return the <a href="#audit">audit</a> to the project
+chat. Preserve the manager’s objections even when the project chat
+disagrees.</p>
+<blockquote>
+<p>Take each consequential finding in the audit and check it against the
+data and code. Correct the analysis or narrow the claim where warranted.
+If you disagree, give the evidence. Show what changed, what remains
+unresolved and which outputs supersede earlier versions. Prepare an
+updated package for review.</p>
+</blockquote>
+<p>The manager reviews the response. The master receives the current
+status, remaining disagreements and evidence needed for a decision.</p>
+</details><details id="5-bring-the-review-back-to-the-master"><summary>5. Bring the review back
+to the master</summary>
+<blockquote>
+<p>Keep tabs on all the projects. For each one, give me the actual data,
+sample sizes, results and checks first. Then explain in plain language
+what was done and what was found, using a concrete example. Finally
+bring me the issues that need a human decision, especially where the
+chats disagree, evidence is incomplete or interpretation matters.
+Recommend whether to continue, correct something specific or move to
+final audit. Give me the follow-up prompt to send.</p>
+</blockquote>
+<p>The <a href="#brief">master brief</a> closes one cycle.
+Repeat the handoff when the answer could materially change the analysis.
+A disagreement about wording or the meaning of a measure may need a
+human decision instead of another model run.</p>
+</details><details id="6-request-a-final-audit-in-a-fresh-manager-chat"><summary>6. Request a
+final audit in a fresh manager chat</summary>
+<p>Once the master judged a project close to completion, the project
+chat exported the current candidate package for another review.</p>
+<blockquote>
+<p>Conduct a final audit of the completed project. Evaluate
+reproducibility, statistical validity, originality, scientific
+significance and remaining limitations. Distinguish verified findings
+from unverified claims. Assess suitability for an independent portfolio
+and honest description in graduate applications or a résumé. Identify
+essential corrections, the strongest defensible findings and claims to
+avoid. Be realistic about my technical contribution. Avoid unnecessary
+additional research.</p>
+</blockquote>
+<p>Send essential corrections back to the project chat. Recheck affected
+outputs. A fresh chat remains an AI review, and shared project context
+can carry earlier assumptions.</p>
+</details><details id="7-request-the-four-final-files-from-each-project-chat"><summary>7.
+Request the four final files from each project chat</summary>
+<blockquote>
+<p>Attach the final paper as PDF, editable manuscript as Markdown,
+GitHub compendium as ZIP and separate private archive as ZIP. I will
+supply the standardized AI disclosure. Remove outdated declarations.
+Recommend a private repository name and description. Specify what to
+extract, what to exclude and what to preserve privately. Give me a short
+personal review checklist with filenames and sections, then list
+consequential unresolved issues. Check archive integrity, formatting and
+consistency. Keep the response concise.</p>
+</blockquote>
+<p>The master compared deliverables across the studies. I reviewed
+interpretation, wording, attribution and disclosure language. The
+separate private archive was never intended for GitHub.</p>
+</details><details id="8-authorize-private-upload-and-verify-it"><summary>8. Authorize private
+upload and verify it</summary>
+<p>The actual upload instruction was brief. The following version
+incorporates what we learned when we checked the repositories.</p>
+<blockquote>
+<p>With my authorization, use browser control to upload the extracted
+compendium to the designated private GitHub repository. Confirm it is
+private. Preserve the directories and exclude the private archive.
+Report the repository link and any unsuccessful steps.</p>
+</blockquote>
+<p>After reviewing the common disclosure, I gave the master the approved
+PDF and requested a cross-project check.</p>
+<blockquote>
+<p>Add this exact disclosure to each private repository. Check the
+titles, README, manuscript files, scripts and folder layout against the
+approved compendia. Download the committed files, compare paths and
+contents and report discrepancies to me. Distinguish repository
+verification from rerunning the analyses.</p>
+</blockquote>
+<p>The master reported one layout exception. I requested the fix and the
+corrected branch was checked again. The workflow ended with the
+repository check and a report to me.</p></details><h2 id="methodological-and-presentation-references">Methodological and
+presentation references</h2>
+<p>These are resources for adapting the workflow and presenting it here.
+They do not establish that every trial followed a published
+protocol.</p>
+<ul>
+<li><a href="https://doi.org/10.1371/journal.pcbi.1005510">Wilson et al.
+(2017), Good enough practices in scientific computing</a> — data
+management, project organization and collaboration.</li>
+<li><a href="https://github.com/the-turing-way/the-turing-way">The
+Turing Way</a> — collaborative guidance on reproducibility and research
+practice.</li>
+<li><a
+href="https://github.com/drivendataorg/cookiecutter-data-science">Cookiecutter
+Data Science</a> — documenting what belongs in each directory.</li>
+<li><a href="https://github.com/langchain-ai/open_deep_research">Open
+Deep Research</a> — a GitHub example of separating a workflow overview
+from operational details. This retrospective describes manual
+coordination.</li>
+</ul>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="checkpoint"><h1 id="checkpoint-record">Checkpoint record</h1>
+<p>Project ID · Checkpoint ID · Date · Previous checkpoint</p>
+<p><strong>Review context</strong> — Model and reasoning level if known,
+files attached or accessed through the project, version actually opened
+and prior conclusions visible to the chat.</p>
+<p><strong>Question and scope</strong> — What can these data answer?
+What is outside scope?</p>
+<p><strong>Source record</strong> — Citation, release, access terms,
+unit, keys, exclusions and final denominator.</p>
+<p><strong>Reproduction</strong> — Environment, run command, input
+locations and expected outputs. Flag fixed manuscript values.</p>
+<section><table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Estimate, units and uncertainty</th>
+<th>Script and output location</th>
+<th>Alternative specification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Discovery log</strong> — What surprised us? Which decisions
+followed seeing the results? Include contrary evidence.</p>
+<p><strong>Audit request</strong> — What could overturn the main
+conclusion? Which materials are unavailable?</p>
+<p><a href="#guide">Guide</a></p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="audit"><h1 id="manager-audit">Manager audit</h1>
+<p>Project and checkpoint · Review date · Chat or model if known ·
+Interim or final</p>
+<p><strong>Review context</strong> — Model and reasoning level if known,
+files attached or accessed through the project, version actually opened
+and prior conclusions visible to the chat.</p>
+<p><strong>Scope</strong> — Files received, sources accessible and
+restrictions.</p>
+<section><table>
+<thead>
+<tr class="header">
+<th>Priority</th>
+<th>Finding and file location</th>
+<th>Evidence or rerun</th>
+<th>Likely impact</th>
+<th>Requested action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></section>
+<p><strong>Execution and usage</strong> — Commands run, outputs
+compared, failed attempts, time or usage if measured, and limits
+reached. Mark unavailable metrics as unknown.</p>
+<p><strong>Recommendation</strong> — Repeat, narrow the claim or
+proceed. What would change that judgment?</p>
+<h2 id="project-chat-response">Project chat response</h2>
+<section><table>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>Accepted, disputed or unresolved</th>
+<th>Change and evidence</th>
+<th>Next checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></section>
+<p>The manager checks the revised outputs and sends its assessment to
+the master chat. Preserve the original review.</p>
+<p><a href="#guide">Guide</a></p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="brief"><h1 id="master-decision-brief">Master decision brief</h1>
+<p>Project · Checkpoint · Decision needed</p>
+<p><strong>Review context</strong> — Model and reasoning level if known,
+files attached or accessed through the project, version actually opened
+and prior conclusions visible to the chat.</p>
+<h2 id="1-evidence">1. Evidence</h2>
+<p>Give the sample, denominator, units, estimate, uncertainty and source
+file. Show the competing result alongside it. Label what was rerun.</p>
+<h2 id="2-in-plain-language">2. In plain language</h2>
+<p>What changed? Give one concrete example. State the strongest
+defensible claim and one inference the evidence cannot support.</p>
+<h2 id="3-question-for-the-researcher">3. Question for the
+researcher</h2>
+<p>Which decision depends on judgment? Explain the competing
+interpretations, the consequence of each and the master’s
+recommendation. If there is no material decision, say so.</p>
+<hr />
+<p><strong>Decision record</strong> — Human decision, rationale, next
+action, owner and evidence needed to close. Store the reply with the
+next checkpoint.</p>
+<p><a href="#guide">Guide</a></p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><article id="note"><a style="font:14px system-ui" href="#readme">← Return to workflow</a><br><br><h1 id="note-title">Note</h1>
+<h2 id="the-workflow">The workflow</h2>
+<p>The individual research projects were the catalyst and original
+curiosity behind this project. However, this workflow is the key
+component that the project led up to. The lower-usage agents were not
+specialized and, to be honest, sometimes struggled with their assigned
+tasks over longer sessions. Organization was vital to keeping track of
+and understanding the calculations and tasks AI was executing. With
+specialized skills and plugins, and perhaps a custom harness, this could
+be greatly enhanced.</p>
+<p>6.2 Sol Instant chats were unlimited with the student plan and did
+not count toward standard usage. At a higher reasoning level (6.2
+Medium), three projects of roughly 30 minutes of AI processing each
+ended up using roughly a five-hour allowance. The 30 minutes refer to AI
+processing time, not total project time. For a final round of revisions,
+6.3 Astra on Medium was used to revise the projects, then connect to the
+browser and post them on GitHub. This used less than a five-hour
+cycle.</p>
+<h2 id="prompting">Prompting</h2>
+<p>Prompting is generally done through a master chat. Instructions are
+typed out in a free-association style: impressions of format, stylistic
+choices, text, graphics, and presentation. Then come more thoughtful
+comments on direction and on elements that should be deleted, reviewed,
+revised, or changed in a specific way.</p>
+<p>The master chat takes these human dialogue-style opinions and
+directions and converts them into executable instructions that bring in
+relevant context, provide examples and means of achieving the user’s
+intention, and produce a copy-paste-ready prompt for the user to take to
+the research chats. This allows the human to provide direction without
+having to disrupt attention or divert focus to tasks such as spelling,
+reiteration, context, technical work, coding, and other tasks that AI
+excels in.</p>
+<p>The human researcher uses AI similarly to how early programming
+languages such as assembly allowed humans to communicate with computers
+using symbolic instructions rather than directly in machine code.</p>
+<p>AI has allowed humans to elevate these commands to an abstract,
+ideological level. In a way, AI has become a translator, or a language,
+between intelligent organic life and electrical machinery. To complete
+the circle, the technology allows humans to execute their visions, and
+AI has essentially become a canvas for humans to convert thoughts into
+executable actions in the world.</p>
+<p>I also experimented with voice commands, but most of the project was
+done through text. In my experience, voice used more of my usage
+allowance, and spoken instructions tended to be less thought out than
+written ones.</p>
+<h2 id="applications-and-implications">Applications and
+implications</h2>
+<p>Rather than spending a week searching for a database, programming in
+R, running calculations, and finally considering the findings, one human
+researcher could potentially brainstorm, direct, and review hundreds of
+projects that have been abandoned, missed, or simply not completed. Not
+only does this allow the average individual to complete more, but it
+also increases the potential output of a talented or specialized
+researcher. AI can, of course, still hallucinate, especially the
+general-purpose models I used, so the work still needs human review.</p>
+<p>This research is by no means revolutionary or even anything new, but
+it does show how ordinary people can now work to nourish scientific
+discovery in ways that were largely accessible only to elites in the
+past, and to relatively few people for most of human existence.</p>
+<p>Especially in the new AI era, where compute and intelligence may be
+capitalized on to nearly every degree, AI compute may become a source of
+wealth in itself, almost feudal in nature. Individuals working with
+open-source tools or with little compute may still be able to contribute
+through how they organize their ideas and workflows.</p>
+<h2 id="accessibility-and-learning">Accessibility and learning</h2>
+<p>What is important about this project is how a regular student, with a
+free student subscription, can format and execute a study and learn
+about research organization, the research process, file formats,
+statistical techniques, data preparation, documentation,
+reproducibility, and the interpretation and review of findings. By no
+means does this guarantee a breakthrough, but it certainly does help in
+many aspects when approached in an honest, deliberate, and curious
+way.</p>
+<footer><a href="#readme">Back to overview ↑</a></footer></article><script>
+if(navigator.clipboard)document.querySelectorAll('blockquote').forEach(q=>{
+const t=q.innerText||q.textContent,b=document.createElement('button'); b.textContent='Copy prompt';
+b.onclick=async()=>{try{await navigator.clipboard.writeText(t.trim());b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(q);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected · use Copy'}};q.after(b)})
+</script></body></html>

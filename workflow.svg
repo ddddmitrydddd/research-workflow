@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="382" viewBox="0 0 920 382" role="img" aria-labelledby="title">
+<title id="title">Research workflow with review and revision loops</title>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#36766d"/></marker></defs>
+<rect width="920" height="382" rx="15" fill="#f4f7f7"/>
+<g fill="none" stroke="#36766d" stroke-width="2.2" marker-end="url(#a)">
+<path d="M257 85H344"/><path d="M575 85H662"/><path d="M777 126V248"/><path d="M662 290H575"/><path d="M344 290H257"/>
+<path d="M720 249V171H521V127"/><path d="M456 249V206H143V127" stroke-dasharray="6 4"/>
+</g>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<g font-size="16" fill="#245b54"><text x="621" y="161">Revise and rerun</text><text x="302" y="196">Escalate a decision</text><text x="824" y="193">Audit</text></g>
+<g fill="#17364b"><rect x="28" y="44" width="229" height="82" rx="9"/><rect x="344" y="249" width="231" height="82" rx="9"/></g>
+<g fill="#fff" stroke="#96b7b1" stroke-width="1.5"><rect x="344" y="44" width="231" height="82" rx="9"/><rect x="662" y="44" width="230" height="82" rx="9"/><rect x="662" y="249" width="230" height="82" rx="9"/><rect x="28" y="249" width="229" height="82" rx="9"/></g>
+<g font-weight="bold" font-size="19" fill="#17364b"><text x="143" y="78" fill="#fff">Human + master</text><text x="460" y="78">Project chat</text><text x="777" y="78">Checkpoint</text><text x="777" y="283">Manager chat</text><text x="460" y="283" fill="#fff">Master brief</text><text x="143" y="283">Human review</text></g>
+<g font-size="16" fill="#375563"><text x="143" y="104" fill="#fff">Set scope and standards</text><text x="460" y="104">Analyze and document</text><text x="777" y="104">Data notes, code, results</text><text x="777" y="309">Audit and review</text><text x="460" y="309" fill="#fff">Evidence and questions</text><text x="143" y="309">Approve final wording</text></g>
+<text x="460" y="363" fill="#245b54" font-size="16" font-weight="bold">Private upload → master checks the download → human reviews exceptions</text>
+</g></svg>
